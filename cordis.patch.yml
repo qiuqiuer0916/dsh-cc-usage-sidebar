@@ -1,0 +1,6 @@
+# dsh-cc-usage-sidebar bundle layer.
+# One plugin row: registers the sidebar Command Code usage launcher + overlay.
+# `name` is the full package specifier as installed in the profile's node_modules.
+- insert:
+    - id: dsh-cc-usage-sidebar
+      name: "dsh-cc-usage-sidebar"
