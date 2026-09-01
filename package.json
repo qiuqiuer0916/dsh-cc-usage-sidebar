@@ -1,6 +1,6 @@
 {
   "name": "dsh-cc-usage-sidebar",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Command Code 用量侧边栏：在 DSH 侧边栏显示 GOAT 套餐的账户用量/剩余用量，以及各模型的价格、可用性与上下文等参数。",
   "type": "module",
   "license": "MIT",
@@ -16,7 +16,6 @@
     },
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-client-runtime",
         "@deepseek-ai/dsh-client-locale",
         "@deepseek-ai/dsh-client-ui-layout",
         "@deepseek-ai/dsh-client-ui-sidebar"
@@ -26,11 +25,24 @@
   },
   "files": [
     "lib",
+    "docs",
+    "scripts",
     "cordis.patch.yml",
     "LICENSE",
     "README.md"
   ],
+  "scripts": {
+    "test": "node scripts/check-contracts.mjs"
+  },
   "engines": {
     "node": ">=22"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qiuqiuer0916/dsh-cc-usage-sidebar.git"
+  },
+  "bugs": {
+    "url": "https://github.com/qiuqiuer0916/dsh-cc-usage-sidebar/issues"
+  },
+  "homepage": "https://github.com/qiuqiuer0916/dsh-cc-usage-sidebar#readme"
 }

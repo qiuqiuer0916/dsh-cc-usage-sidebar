@@ -5,6 +5,8 @@
 
 > 仓库：[qiuqiuer0916/dsh-cc-usage-sidebar](https://github.com/qiuqiuer0916/dsh-cc-usage-sidebar)
 
+> **兼容状态：** `v0.1.1` 已在 **DSH Desktop 2.0.4 / DSH packages 0.1.2-alpha.1** 上验证。DSH 仍处于会破坏插件接口的预发布阶段，升级 DSH 前请先查看[兼容矩阵与迁移说明](./docs/DSH-COMPATIBILITY.md)。
+
 ## 功能
 
 - 侧边栏底部：`Command Code 用量` 按钮（图标 + 剩余 credits 徽标，悬停显示提示）
@@ -48,6 +50,8 @@ dsh plugin --profile desktop add dsh-cc-usage-sidebar
 
 - `GET /api/cc-usage/data` → 聚合文档（`ok`, `user`, `plan`, `credits`, `usage`, `catalog[]`）
 
+完整的 Host 路由、客户端服务、UI 插槽、外部 HTTP API 和环境变量契约见[接口说明](./docs/INTERFACES.md)。这些接口是下次 DSH 升级时的检查清单。
+
 ## 卸载
 
 从 profile `package.json` 的 `dsh.profile.bundles` 数组删掉 `"dsh-cc-usage-sidebar"`（可再删 `dependencies` 条目与包目录），重启 DSH。
@@ -58,9 +62,17 @@ dsh plugin --profile desktop add dsh-cc-usage-sidebar
 
 - `lib/index.js` — host 入口（ESM，`apply(ctx)`，挂载 webServer 路由）
 - `lib/client.js` — 浏览器 bundle（CJS factory，`window.__ModuleLoader__.load` 包装，
-  依赖 `react` / `react/jsx-runtime` / `@deepseek-ai/dsh-client-runtime/client` /
+  依赖 `react` / `react/jsx-runtime` / `@deepseek-ai/dsh-client-store` /
   `@deepseek-ai/dsh-client-ui-primitives`）
 - `lib/data.js` — 定价与套餐快照（`scripts/gen-data.mjs` 可从官方页面重新生成）
+
+提交或发布前运行：
+
+```sh
+npm test
+```
+
+它会检查浏览器模块、Host 路由、服务注入与 UI 插槽等关键契约，防止再次把旧的 `dsh-client-runtime/client` 路径带回发布包。
 
 ## License
 
